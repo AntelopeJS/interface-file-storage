@@ -82,9 +82,9 @@ The client sends the file with a `PUT` to `uploadUrl`, including `headers`. Keep
 
 <!-- antelopejs-docs-compat:start -->
 
-| Package                      | Supported        | Tested with |
-| ---------------------------- | ---------------- | ----------- |
-| `@antelopejs/interface-core` | `>=0.5.1 <0.6.0` | `0.5.1`     |
+| Package                      | Supported | Tested with |
+| ---------------------------- | --------- | ----------- |
+| `@antelopejs/interface-core` | `~0.5.1`  | `0.5.4`     |
 
 <!-- antelopejs-docs-compat:end -->
 

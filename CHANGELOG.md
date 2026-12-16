@@ -1,5 +1,43 @@
 # Changelog
 
+## v0.1.11
+
+[compare changes](https://github.com/AntelopeJS/interface-file-storage/compare/v0.1.10...v0.1.11)
+
+### 📦 Build
+
+- **ci:** Sync tooling-configs 0.10.12 ([#63](https://github.com/AntelopeJS/interface-file-storage/pull/63))
+- **deps:** Move to tooling-configs 0.10.14 ([#66](https://github.com/AntelopeJS/interface-file-storage/pull/66))
+- **deps:** Move to tooling-configs 0.10.15 ([#67](https://github.com/AntelopeJS/interface-file-storage/pull/67))
+- **deps:** Move to tooling-configs 0.10.18 and core 1.25 ([#72](https://github.com/AntelopeJS/interface-file-storage/pull/72))
+
+### 🏡 Chore
+
+- **deps:** Update dependency @antelopejs/core to ~1.24.0 ([#62](https://github.com/AntelopeJS/interface-file-storage/pull/62))
+- **deps:** Update antelopejs tooling configs ([#64](https://github.com/AntelopeJS/interface-file-storage/pull/64))
+- **deps:** Update non-major dependencies ([#65](https://github.com/AntelopeJS/interface-file-storage/pull/65))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.16 ([#69](https://github.com/AntelopeJS/interface-file-storage/pull/69))
+- **deps:** Update dependency @antelopejs/core to v1.24.12 ([#68](https://github.com/AntelopeJS/interface-file-storage/pull/68))
+- **deps:** Update dependency @types/node to ^22.20.7 ([#71](https://github.com/AntelopeJS/interface-file-storage/pull/71))
+- **deps:** Update dependency release-it to v21 ([#73](https://github.com/AntelopeJS/interface-file-storage/pull/73))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.19 ([#70](https://github.com/AntelopeJS/interface-file-storage/pull/70))
+- **deps:** Update dependency @antelopejs/core to v1.25.2 ([#74](https://github.com/AntelopeJS/interface-file-storage/pull/74))
+- **deps:** Update dependency @antelopejs/core to v1.25.3 ([#75](https://github.com/AntelopeJS/interface-file-storage/pull/75))
+- **deps:** Update antelopejs tooling configs ([#76](https://github.com/AntelopeJS/interface-file-storage/pull/76))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.22 ([#77](https://github.com/AntelopeJS/interface-file-storage/pull/77))
+- **deps:** Update non-major dependencies ([#78](https://github.com/AntelopeJS/interface-file-storage/pull/78))
+- **deps:** Update dependency @antelopejs/core to v1.25.4 ([#79](https://github.com/AntelopeJS/interface-file-storage/pull/79))
+- **deps:** Update dependency @antelopejs/tooling-configs to ~0.11.0 ([#80](https://github.com/AntelopeJS/interface-file-storage/pull/80))
+- **deps:** Update dependency @antelopejs/core to ~1.26.0 ([#82](https://github.com/AntelopeJS/interface-file-storage/pull/82))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.7 ([#81](https://github.com/AntelopeJS/interface-file-storage/pull/81))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.8 ([#83](https://github.com/AntelopeJS/interface-file-storage/pull/83))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.9 ([#85](https://github.com/AntelopeJS/interface-file-storage/pull/85))
+- **deps:** Update antelopejs packages ([#84](https://github.com/AntelopeJS/interface-file-storage/pull/84))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.1.10
 
 [compare changes](https://github.com/AntelopeJS/interface-file-storage/compare/v0.1.9...v0.1.10)

@@ -7,7 +7,7 @@ tags: [file-storage, presigned-url, upload, s3, antelopejs]
 
 # file-storage interface
 
-Presigned-URL file storage: clients PUT/GET file bytes directly against the storage backend (S3, GCS, local, ...); your module only mints URLs and manages keys. The PascalCase functions (`CreateUploadUrl`, `MoveFile`, ...) are thin wrappers over `internal.*` proxy points, so every call is async and queues until a provider module attaches. `PromoteFile` and the staging-key helpers (`isStagedKey`, `toStagedKey`, `stripStagingPrefix`) are consumer-side logic built in this package on the `moveFile`/`fileExists` primitives.
+Presigned-URL file storage: clients PUT and GET file bytes with URLs that your module mints. `@antelopejs/file-storage-s3` points those URLs at the bucket; `@antelopejs/file-storage-local` serves them from the application's own API server. `WriteFile` and `ReadFile` move bytes through your module without a URL. Each storage operation (`CreateUploadUrl`, `PromoteFile`, ...) forwards to the `internal.*` handler of the same name, so every call is async and queues until a provider module attaches. Only the staging key helpers (`isStagedKey`, `toStagedKey`, `stripStagingPrefix`) run in this package.
 
 ## Imports
 
@@ -17,6 +17,8 @@ Single root export — add `@antelopejs/interface-file-storage` to the module's 
 import {
   CreateUploadUrl,
   CreateReadUrl,
+  WriteFile,
+  ReadFile,
   DeleteFile,
   FileExists,
   GetFileMetadata,
@@ -27,6 +29,7 @@ import {
   toStagedKey,
   stripStagingPrefix,
   UploadValidationError,
+  FileConflictError,
   FileNotFoundError,
   IsFileNotFoundError,
 } from "@antelopejs/interface-file-storage";
@@ -36,6 +39,8 @@ import type {
   PresignedUploadResponse,
   PresignedReadResponse,
   PromoteFileResponse,
+  WriteFileResponse,
+  ReadFileResponse,
   FileMetadata,
   Visibility,
 } from "@antelopejs/interface-file-storage";
@@ -73,13 +78,18 @@ import { internal } from "@antelopejs/interface-file-storage";
 
 ImplementInterface(internal, {
   createUploadUrl: async (request, constraints, storage) => ({ /* ... */ }),
-  createReadUrl: /* ... */, readFile: /* ... */, deleteFile: /* ... */, fileExists: /* ... */,
+  writeFile: /* ... */,
+  createReadUrl: /* ... */,
+  readFile: /* ... */,
+  deleteFile: /* ... */,
+  fileExists: /* ... */,
   getFileMetadata: /* ... */,
   moveFile: /* ... */, // MUST no-op on a missing source (idempotent)
+  promoteFile: /* ... */,
 });
 ```
 
-Do not implement `PromoteFile` in a backend — the promotion/idempotency contract is enforced once in this package on top of `moveFile` + `fileExists`.
+Every handler is required: a provider that omits one fails to construct. `PromoteFile` has no fallback to `moveFile` plus `fileExists`. `promoteFile` must publish the complete object without overwriting the destination, as `docs/3.provider-contract.md` states.
 
 ## Gotchas
 
@@ -88,8 +98,8 @@ Do not implement `PromoteFile` in a backend — the promotion/idempotency contra
 - `CreateUploadUrl` throws `UploadValidationError` (`code` is `"SIZE_EXCEEDED"` or `"MIMETYPE_NOT_ALLOWED"`) when constraints are violated; `GetFileMetadata` throws `FileNotFoundError` for missing keys; test for it with `IsFileNotFoundError(error)`, never `instanceof`, so an error thrown by another copy of this package still matches.
 - Staged files live under `STAGING_PREFIX` (`"__staging__/"`) so backends can auto-expire abandoned uploads; anything you intend to keep must be promoted. `PromoteFile` is safe to call twice, but throws `FileNotFoundError` if the staged object expired before promotion.
 - Visibility (`"public"` | `"private"`) defaults to the storage configuration. `UploadRequest.visibility` overrides it for one file and survives staging/promotion. Omitting the field preserves storage-wide behavior. Public files return a permanent `url` with `expiresAt` undefined; private files return a presigned URL plus `expiresAt`.
-- The optional trailing `storage` parameter on every function selects a bucket/backend in multi-storage setups; omit it for the default storage.
+- The optional trailing `storage` parameter on every storage operation selects a bucket/backend in multi-storage setups; omit it for the default storage.
 
 ## Deeper reference
 
-Exact signatures and TSDoc live in the shipped `dist/index.d.ts`. This package's `docs/` covers the rest in two chapters — _Introduction_ (concepts, visibility, error classes) and _File Operations_ (full upload flow, staging and promotion, request/response tables). Do not guess beyond them.
+Exact signatures and TSDoc live in the shipped `dist/index.d.ts`. This package's `docs/` covers the rest in three chapters: _Introduction_ (concepts, visibility, error classes), _File Operations_ (upload flow, server reads and writes, staging and promotion, request and response tables) and _Provider promotion contract_. Do not guess beyond them.

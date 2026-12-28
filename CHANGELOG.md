@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.2.0
+
+[compare changes](https://github.com/AntelopeJS/interface-file-storage/compare/v0.1.11...v0.2.0)
+
+### 📖 Documentation
+
+- Correct the provider skill, missing-file and upload claims ([#91](https://github.com/AntelopeJS/interface-file-storage/pull/91))
+
+### 🏡 Chore
+
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.10 ([#86](https://github.com/AntelopeJS/interface-file-storage/pull/86))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.12 ([#87](https://github.com/AntelopeJS/interface-file-storage/pull/87))
+- **deps:** Update antelopejs packages ([#88](https://github.com/AntelopeJS/interface-file-storage/pull/88))
+- **deps:** Update antelopejs packages ([#89](https://github.com/AntelopeJS/interface-file-storage/pull/89))
+- **deps:** Update antelopejs packages ([#90](https://github.com/AntelopeJS/interface-file-storage/pull/90))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.1.11
 
 [compare changes](https://github.com/AntelopeJS/interface-file-storage/compare/v0.1.10...v0.1.11)

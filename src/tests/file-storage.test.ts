@@ -33,6 +33,12 @@ const CONFLICT_STATUSES = [409, 412];
 const VISIBILITIES: Visibility[] = ["private", "public"];
 const cleanup = new Set<string>();
 
+async function deleteTrackedFiles(): Promise<void> {
+  const keys = [...cleanup];
+  cleanup.clear();
+  await Promise.all(keys.map((key) => DeleteFile(key)));
+}
+
 async function request(url: string, options?: RequestInit): Promise<Response> {
   return fetch(url, {
     ...options,
@@ -99,11 +105,7 @@ async function assertMetadata(key: string): Promise<void> {
 describe("[interface-file-storage] shared conformance", function () {
   this.timeout(SUITE_TIMEOUT);
 
-  afterEach(async () => {
-    const keys = [...cleanup];
-    cleanup.clear();
-    await Promise.all(keys.map((key) => DeleteFile(key)));
-  });
+  afterEach(deleteTrackedFiles);
 
   for (const visibility of VISIBILITIES) {
     it(`preserves ${visibility} bytes, metadata and visibility through promotion and replay`, async () => {
@@ -206,11 +208,7 @@ describe("[interface-file-storage] shared conformance", function () {
 describe("[interface-file-storage] server writes", function () {
   this.timeout(SUITE_TIMEOUT);
 
-  afterEach(async () => {
-    const keys = [...cleanup];
-    cleanup.clear();
-    await Promise.all(keys.map((key) => DeleteFile(key)));
-  });
+  afterEach(deleteTrackedFiles);
 
   for (const visibility of VISIBILITIES) {
     it(`writes ${visibility} bytes and metadata from the server`, async () => {
@@ -267,11 +265,7 @@ describe("[interface-file-storage] server writes", function () {
 describe("[interface-file-storage] server reads", function () {
   this.timeout(SUITE_TIMEOUT);
 
-  afterEach(async () => {
-    const keys = [...cleanup];
-    cleanup.clear();
-    await Promise.all(keys.map((key) => DeleteFile(key)));
-  });
+  afterEach(deleteTrackedFiles);
 
   async function assertServerRead(key: string): Promise<void> {
     const file = await ReadFile(key);
